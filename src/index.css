@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Theme tokens ─────────────────────────────────────────────────────────── */
+/* Light mode (default) */
+:root {
+  --white: 17 24 39;           /* near-black — text-white becomes dark in light mode */
+  --surface-900: 241 244 251;  /* page bg */
+  --surface-800: 232 236 247;  /* sidebar / secondary bg */
+  --surface-700: 255 255 255;  /* card bg */
+  --surface-600: 217 223 239;  /* elevated element */
+  --surface-500: 196 204 224;  /* borders / dividers */
+}
+
+/* Dark mode */
+html.dark {
+  --white: 255 255 255;
+  --surface-900: 15 15 15;
+  --surface-800: 25 25 25;
+  --surface-700: 34 34 34;
+  --surface-600: 42 42 42;
+  --surface-500: 51 51 51;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: rgb(var(--surface-800));
+    color: rgb(var(--white));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--surface-800));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--surface-500));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #4D61EF;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-gradient-to-r from-brand-blue to-brand-lime bg-clip-text text-transparent;
+  }
+
+  /* Glass morphism — adapts to both modes via --white variable */
+  .glass {
+    background: rgb(var(--white) / 0.05);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgb(var(--white) / 0.10);
+  }
+
+  .glass-dark {
+    background: rgb(var(--surface-800) / 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgb(var(--white) / 0.08);
+  }
+
+  .section-label {
+    @apply text-xs font-semibold tracking-[0.2em] uppercase text-brand-lime;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Electric grid background pattern */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(77, 97, 239, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 97, 239, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Light mode specific overrides ────────────────────────────────────────── */
+html.light {
+  color-scheme: light;
+}
+
+/* bg-gradient-dark hero override for light mode */
+html.light .bg-gradient-dark {
+  background-image: linear-gradient(180deg, #f1f4fb 0%, #e8ecf7 100%);
+}
+
+/* Ensure images aren't over-dimmed in light mode */
+html.light img {
+  filter: none;
+}
+
+/* Tone down glow shadows in light mode */
+html.light .shadow-glow-blue  { box-shadow: 0 2px 12px rgba(77, 97, 239, 0.15) !important; }
+html.light .shadow-glow-lime  { box-shadow: 0 2px 12px rgba(210, 248, 128, 0.2) !important; }
+html.light .shadow-glow-yellow { box-shadow: 0 2px 12px rgba(255, 209, 44, 0.2) !important; }
+
+/* Soften grid pattern in light mode */
+html.light .grid-bg {
+  background-image:
+    linear-gradient(rgba(77, 97, 239, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(77, 97, 239, 0.04) 1px, transparent 1px);
+}
+
+/* Remove dark photo overlays entirely in light mode — photos show clean */
+html.light .dark-overlay {
+  display: none !important;
+}
+
+/* brand-lime (#D2F880) is illegible on light backgrounds — use a dark green instead */
+html.light .text-brand-lime,
+html.light .section-label {
+  color: #1a6e00 !important;
+}
+
+/* Soften border-top/bottom on section dividers */
+html.light .border-white\/5 { border-color: rgba(0, 0, 0, 0.06) !important; }
+html.light .border-white\/10 { border-color: rgba(0, 0, 0, 0.1) !important; }

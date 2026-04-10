@@ -1,0 +1,22 @@
+src/App.tsx(29,17): error TS2339: Property 'isLoading' does not exist on type 'AuthContextValue'.
+src/components/layout/DashboardLayout.tsx(5,51): error TS6133: 'Settings' is declared but its value is never read.
+src/components/layout/DashboardLayout.tsx(6,17): error TS6133: 'X' is declared but its value is never read.
+src/components/layout/DashboardLayout.tsx(6,34): error TS6133: 'Users' is declared but its value is never read.
+src/context/AuthContext.tsx(1,47): error TS6133: 'useEffect' is declared but its value is never read.
+src/pages/admin/CustomSpecs.tsx(4,18): error TS6133: 'ChevronDown' is declared but its value is never read.
+src/pages/admin/Overview.tsx(6,44): error TS6133: 'Users' is declared but its value is never read.
+src/pages/admin/Settings.tsx(5,1): error TS6133: 'Button' is declared but its value is never read.
+src/pages/auth/Login.tsx(4,22): error TS6133: 'Zap' is declared but its value is never read.
+src/pages/auth/Register.tsx(4,35): error TS6133: 'ArrowRight' is declared but its value is never read.
+src/pages/customer/Consultations.tsx(4,26): error TS6133: 'CheckCircle2' is declared but its value is never read.
+src/pages/customer/CustomBuilder.tsx(2,18): error TS6133: 'AnimatePresence' is declared but its value is never read.
+src/pages/customer/CustomBuilder.tsx(3,28): error TS6133: 'ChevronRight' is declared but its value is never read.
+src/pages/Landing.tsx(1,1): error TS6133: 'useRef' is declared but its value is never read.
+src/pages/Landing.tsx(2,18): error TS6133: 'useScroll' is declared but its value is never read.
+src/pages/Landing.tsx(2,29): error TS6133: 'useTransform' is declared but its value is never read.
+src/pages/Landing.tsx(7,32): error TS6133: 'Mail' is declared but its value is never read.
+src/pages/Landing.tsx(12,23): error TS6133: 'consultationsApi' is declared but its value is never read.
+src/pages/Landing.tsx(86,9): error TS6133: 'navigate' is declared but its value is never read.
+src/pages/Landing.tsx(394,82): error TS2353: Object literal may only specify known properties, and 'delay' does not exist in type 'Variant'.
+src/pages/Landing.tsx(442,10): error TS6133: 'submitted' is declared but its value is never read.
+src/pages/Landing.tsx(442,21): error TS6133: 'setSubmitted' is declared but its value is never read.
